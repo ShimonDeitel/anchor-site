@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anchor: Daily Intention — Write one sentence each day, keep your streak, and browse your archive of intentions.">
+    <title>Anchor: Daily Intention</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --color-bg: #ffffff;
+            --color-text: #1d1d1d;
+            --color-text-secondary: #666666;
+            --color-accent: #007aff;
+            --color-border: #e5e5e5;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-bg: #000000;
+                --color-text: #f5f5f5;
+                --color-text-secondary: #999999;
+                --color-border: #333333;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Nav */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        nav a {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-size: 14px;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .hero .subtitle {
+            font-size: 20px;
+            color: var(--color-text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .hero .tagline {
+            font-size: 18px;
+            max-width: 500px;
+            margin: 0 auto 32px;
+            line-height: 1.5;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--color-accent);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            margin: 0 8px;
+            transition: opacity 0.2s;
+        }
+
+        .cta-button:hover {
+            opacity: 0.8;
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 1px solid var(--color-text);
+            color: var(--color-text);
+        }
+
+        /* Features Grid */
+        .features {
+            padding: 60px 0;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .features h2 {
+            font-size: 32px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            padding: 24px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 60px 0;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .pricing h2 {
+            font-size: 32px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .pricing-table {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .pricing-card {
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .pricing-card.pro {
+            border: 2px solid var(--color-accent);
+            background: rgba(0, 122, 255, 0.05);
+        }
+
+        .pricing-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .pricing-card .price {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--color-accent);
+            margin: 16px 0;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .pricing-card li {
+            font-size: 14px;
+            padding: 8px 0;
+            color: var(--color-text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0 20px;
+            border-top: 1px solid var(--color-border);
+            text-align: center;
+            color: var(--color-text-secondary);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            margin: 0 16px;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero .tagline {
+                font-size: 16px;
+            }
+
+            .features h2, .pricing h2 {
+                font-size: 24px;
+            }
+
+            nav a {
+                display: none;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <nav>
+                <div class="logo">Anchor</div>
+                <div>
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="privacy.html">Privacy</a>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero">
+            <h1>Anchor: Daily Intention</h1>
+            <div class="subtitle">One line a day, kept</div>
+            <p class="tagline">Start each day with clarity. Write your single intention, keep your streak, and return anytime to browse your archive.</p>
+            <div>
+                <a href="https://apps.apple.com/app/anchor-daily-intention/id6781500000" class="cta-button">Download on App Store</a>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features" id="features">
+            <h2>Your Daily Practice</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>One Intention Daily</h3>
+                    <p>Write a single sentence each morning—the one thing that matters most. Up to 200 characters, crystal clear.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Streak Counter</h3>
+                    <p>Track your consecutive days. Watch the streak grow. Pro users get a monthly freeze to forgive one missed day.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Searchable Archive</h3>
+                    <p>Every intention you've ever written is searchable by text, date, or tag. Browse your history anytime.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Share Cards</h3>
+                    <p>Create a beautiful card with today's intention. Free classic theme, or unlock pro themes: Ink, Paper, Sky.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Optional Tags</h3>
+                    <p>Categorize intentions: Focus, Health, Growth, Calm, or Connect. Organize your goals at a glance.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>100% Private</h3>
+                    <p>On-device + your own iCloud. No servers, no tracking, no ads. Just you and your intentions.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section class="pricing" id="pricing">
+            <h2>Free + Pro</h2>
+            <div class="pricing-table">
+                <div class="pricing-card">
+                    <h3>Free</h3>
+                    <div class="price">Forever</div>
+                    <ul>
+                        <li>Write daily intention</li>
+                        <li>Consecutive-day streak</li>
+                        <li>Searchable archive</li>
+                        <li>Share card (classic theme)</li>
+                        <li>Optional tags</li>
+                    </ul>
+                </div>
+                <div class="pricing-card pro">
+                    <h3>Pro</h3>
+                    <div class="price">$0.99</div>
+                    <ul>
+                        <li>All free features</li>
+                        <li>Card themes: Ink, Paper, Sky</li>
+                        <li>Monthly streak freeze</li>
+                        <li>Export text & PDF</li>
+                        <li>One-time purchase</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; color: var(--color-text-secondary); font-size: 14px;">
+                Pro unlock is a one-time $0.99 in-app purchase. No subscription, no recurring charges.
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Use</a>
+                <a href="mailto:s0533495227@gmail.com">Contact</a>
+            </div>
+            <div>
+                Made with intention by Shimon Deitel
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
